@@ -1,14 +1,16 @@
 {
   "expo": {
-    "name": "Traffic Hero",
+    "name": "Traffic Jam",
     "slug": "traffic-hero",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B1020",
     "splash": {
       "resizeMode": "contain",
-      "backgroundColor": "#1a1a2e"
+      "backgroundColor": "#0B1020"
     },
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.traffichero.game"

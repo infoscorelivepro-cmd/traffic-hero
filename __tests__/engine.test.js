@@ -68,3 +68,9 @@ test('difficoltà progressiva: griglia 3×3 → 6×6', () => {
   for (let i = 1; i < 50; i++) assert.ok(levels[i].rows >= levels[i - 1].rows);
   assert.ok(depth(levels[49]) > depth(levels[0]));
 });
+
+test('levels.json coincide con il generatore (rigenerare con scripts/generate-levels.mjs)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const json = JSON.parse(readFileSync(new URL('../lib/game/levels.json', import.meta.url)));
+  assert.deepEqual(json, generateLevels(50));
+});
