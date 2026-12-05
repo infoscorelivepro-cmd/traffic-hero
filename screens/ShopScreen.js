@@ -43,12 +43,14 @@ export default function ShopScreen({ progress, onBack, onUpdate }) {
     run(async () => {
       const res = await buySubscription(plan.id);
       if (res.ok) onUpdate({ noAds: true });
+      else if (res.error) Alert.alert('Purchase failed', res.error);
     });
 
   const gems = (pack) =>
     run(async () => {
       const res = await buyGems(pack.id);
       if (res.ok) onUpdate((p) => ({ gems: p.gems + pack.gems }));
+      else if (res.error) Alert.alert('Purchase failed', res.error);
     });
 
   const coins = (pack) => {
@@ -92,6 +94,13 @@ export default function ShopScreen({ progress, onBack, onUpdate }) {
                 />
               ))}
             </>
+          )}
+          {!progress.noAds && (
+            <Text style={styles.legal}>
+              Auto-renewing subscription. Payment is charged to your store account and renews automatically
+              unless cancelled at least 24 hours before the end of the period. Manage or cancel in your store
+              account settings.
+            </Text>
           )}
           <Pressable onPress={restore} style={{ marginTop: 12 }}>
             <Text style={styles.link}>Restore purchases</Text>
@@ -143,6 +152,7 @@ const styles = StyleSheet.create({
   sectionTitle: { color: theme.gold, fontSize: 18, fontWeight: '900', letterSpacing: 1.5 },
   desc: { color: theme.textDim, marginTop: 4 },
   active: { color: theme.success, marginTop: 8, fontWeight: '800' },
+  legal: { color: theme.textDim, fontSize: 10, marginTop: 12, lineHeight: 14 },
   link: { color: theme.textDim, textAlign: 'center', textDecorationLine: 'underline' },
   grid: { flexDirection: 'row', gap: 10, marginTop: 12 },
   item: { flex: 1, backgroundColor: theme.bgAlt, borderRadius: 16, borderWidth: 1, borderColor: theme.cardBorder, paddingVertical: 14, alignItems: 'center' },
