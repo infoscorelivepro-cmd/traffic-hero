@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Traffic Hero",
+    "slug": "traffic-hero",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#1a1a2e"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.traffichero.game"
+    },
+    "android": {
+      "package": "com.traffichero.game"
+    }
+  }
+}
