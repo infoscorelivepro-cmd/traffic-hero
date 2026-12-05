@@ -8,7 +8,7 @@ import ShopScreen from './screens/ShopScreen';
 import { loadProgress, saveProgress, applyWin } from './lib/storage/progress';
 import { TOTAL_LEVELS } from './lib/game/levels';
 import { initAds, setNoAds, showInterstitial } from './lib/services/AdService';
-import { initPurchases, isSubscribed } from './lib/services/PurchaseService';
+import { initPurchases, isSubscribed, onSubscriptionChange } from './lib/services/PurchaseService';
 import { initSounds, setSoundEnabled } from './lib/services/SoundService';
 import { theme } from './lib/theme';
 
@@ -34,6 +34,8 @@ export default function App() {
       if (typeof subscribed === "boolean" && subscribed !== saved.noAds) update({ noAds: subscribed });
       else setNoAds(saved.noAds);
     })();
+    // Rinnovi e scadenze dell'abbonamento arrivano anche mentre l'app è aperta.
+    return onSubscriptionChange((active) => update({ noAds: active }));
   }, []);
 
   // Aggiorna e salva. `patch` può essere un oggetto o una funzione (p) => oggetto.
